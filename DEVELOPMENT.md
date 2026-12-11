@@ -41,6 +41,20 @@ The samples in `samples/` are the scenarios the tests and the demo use (`false-p
 For a release: `version` in `package.json` with a section at the top of `CHANGELOG.md`, all tests pass, then build, install the
 `.vsix` (**Extensions: Install from VSIX…**) and analyze `samples/demo.abap` once.
 
+Publish the same `.vsix` to both registries, so both install the same build:
+
+- **Visual Studio Marketplace**: upload it on <https://marketplace.visualstudio.com/manage> (publisher `Lewie-Lin`).
+- **Open VSX** (VSCodium, Cursor, Windsurf, Gitpod and other VS Code forks):
+
+  ```powershell
+  $env:OVSX_PAT = "<access token>"   # open-vsx.org → Settings → Access Tokens; never commit it
+  npx ovsx publish abap-smartfix-<version>.vsix
+  ```
+
+  One-time setup: sign in to open-vsx.org with GitHub, link an Eclipse account and sign the Publisher Agreement, then
+  `npx ovsx create-namespace Lewie-Lin`. The namespace must equal `publisher` in `package.json`. To get rid of the
+  "unverified" notice, claim the namespace with an issue at <https://github.com/EclipseFdn/open-vsx.org>.
+
 ## Source layout
 
 | File | Role |

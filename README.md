@@ -2,6 +2,9 @@
 
 Auto fix ATC findings, pragmas and modern syntax for SAP ABAP in VS Code.
 
+[![Open VSX Version](https://img.shields.io/open-vsx/v/Lewie-Lin/abap-smartfix?label=Open%20VSX)](https://open-vsx.org/extension/Lewie-Lin/abap-smartfix)
+[![Open VSX Downloads](https://img.shields.io/open-vsx/dt/Lewie-Lin/abap-smartfix?label=downloads)](https://open-vsx.org/extension/Lewie-Lin/abap-smartfix)
+
 ![SmartFix for ABAP demo](https://raw.githubusercontent.com/Lewielin/abap-smartfix/main/media/demo.gif)
 
 SmartFix for ABAP finds ATC and Code Inspector findings in your ABAP code and:
