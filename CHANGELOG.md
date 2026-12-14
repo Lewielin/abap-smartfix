@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.8
+
+- The Marketplace page now links to the GitHub repository, issues and README.
+
 ## 1.5.7
 
 - Minor documentation updates.

@@ -13,6 +13,24 @@ function Esc([string]$s) { [System.Security.SecurityElement]::Escape($s) }
 $tags = ($pkg.keywords -join ',')
 $cats = ($pkg.categories -join ',')
 
+# Repository links, as vsce writes them; the Marketplace shows them on the extension page.
+$repoUrl = if ($pkg.repository -is [string]) { $pkg.repository } else { $pkg.repository.url }
+$repoUrl = ($repoUrl -replace '^git\+', '')
+$bugsUrl = if ($pkg.bugs -is [string]) { $pkg.bugs } else { $pkg.bugs.url }
+$links = @()
+if ($repoUrl) {
+  $links += "<Property Id=`"Microsoft.VisualStudio.Services.Links.Source`" Value=`"$(Esc $repoUrl)`" />"
+  $links += "<Property Id=`"Microsoft.VisualStudio.Services.Links.Getstarted`" Value=`"$(Esc $repoUrl)`" />"
+  if ($repoUrl -match '^https://github\.com/') {
+    $links += "<Property Id=`"Microsoft.VisualStudio.Services.Links.GitHub`" Value=`"$(Esc $repoUrl)`" />"
+  } else {
+    $links += "<Property Id=`"Microsoft.VisualStudio.Services.Links.Repository`" Value=`"$(Esc $repoUrl)`" />"
+  }
+}
+if ($bugsUrl)      { $links += "<Property Id=`"Microsoft.VisualStudio.Services.Links.Support`" Value=`"$(Esc $bugsUrl)`" />" }
+if ($pkg.homepage) { $links += "<Property Id=`"Microsoft.VisualStudio.Services.Links.Learn`" Value=`"$(Esc $pkg.homepage)`" />" }
+$linkProps = ($links | ForEach-Object { "      $_" }) -join "`r`n"
+
 $manifest = @"
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
@@ -32,6 +50,8 @@ $manifest = @"
       <Property Id="Microsoft.VisualStudio.Code.ExtensionKind" Value="workspace" />
       <Property Id="Microsoft.VisualStudio.Services.Branding.Color" Value="$(Esc $pkg.galleryBanner.color)" />
       <Property Id="Microsoft.VisualStudio.Services.Branding.Theme" Value="$(Esc $pkg.galleryBanner.theme)" />
+$linkProps
+      <Property Id="Microsoft.VisualStudio.Services.GitHubFlavoredMarkdown" Value="true" />
     </Properties>
   </Metadata>
   <Installation>
